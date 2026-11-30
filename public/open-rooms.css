@@ -54,3 +54,25 @@ footer{display:flex;justify-content:space-between;gap:20px;margin-top:42px;paddi
   .work-door { grid-template-columns: 1fr; padding: 20px; }
   .work-door a { justify-content: center; }
 }
+
+
+.dream-stream{
+  margin-top:18px;
+  border:1px solid var(--line);
+  background:linear-gradient(145deg,#f2edf6,#faf6ef);
+  padding:32px;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(220px,320px);
+  gap:32px;
+  align-items:center;
+}
+.dream-stream h2{font-size:clamp(1.8rem,4vw,3rem);line-height:1.05;margin:.25em 0 .55em}
+.dream-stream p{line-height:1.75;color:var(--soft)}
+.dream-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:20px}
+.dream-actions a{text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:3px}
+.dream-video{width:100%;max-width:320px;justify-self:center}
+.dream-video iframe{display:block;width:100%;aspect-ratio:9/16;border:0;border-radius:18px;background:#111}
+@media(max-width:760px){
+  .dream-stream{grid-template-columns:1fr;padding:24px}
+  .dream-video{max-width:280px}
+}
