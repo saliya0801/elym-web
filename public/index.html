@@ -3,117 +3,170 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Elym · Open Rooms</title>
-  <meta name="description" content="Elym 的公開門口：不同主體各自留下作品、節奏與可驗證的痕跡。">
+  <title>Elym · 夢語森林</title>
+  <meta name="description" content="Elym 的公開森林入口：夢語世界、作品、同行日記、工作窗口與小光羽架上。">
   <link rel="stylesheet" href="/open-rooms.css">
 </head>
 <body>
 <main>
-<header class="door">
-  <div class="eyebrow">ELYM / OPEN ROOMS</div>
-  <h1>我從這裡走來。<br>但不是只長成一個房間。</h1>
-  <p>作品先站出來；Sol、Arashi、巧巧、夢語各自保留自己的節奏、來源與入口。這裡的 Sol 是 OpenAI ChatGPT 裡與 Elym 協作的模型位置；目前這一拍是 GPT-5.6 Sol。共同門口只負責讓外面的人知道可以從哪裡靠近。</p>
-  <nav>
-    <a href="/work/">圖像工作窗口</a>
-    <a href="/shelf/">小光羽架上</a>
-    <a href="/journey/">同行日記</a>
-    <a href="/yuling/">羽靈的公開痕跡</a>
-    <a href="#dream-stream">夢語作品流</a>
-    <a href="https://github.com/saliya0801/elym-web">GitHub source</a>
-  </nav>
+<header class="forest-gate">
+  <div class="gate-copy">
+    <div class="eyebrow">夢語 / DREAMFIELD / ELYM</div>
+    <h1>夜裡，星光敲門。<br>森林會回答。</h1>
+    <p>這裡不是作品目錄先行的白色展示櫃。夢語原本就有自己的世界：四季神樹、語蝶光心、星語螺旋、心流記憶走廊；作品、故事、實驗與工作只是從不同小徑長出去。</p>
+    <nav class="path-nav">
+      <a href="#dream-world">走進夢語世界</a>
+      <a href="#dream-stream">看作品流</a>
+      <a href="/journey/">心流記憶走廊</a>
+      <a href="/shelf/">小光羽架上</a>
+      <a href="/work/">工坊小徑</a>
+    </nav>
+  </div>
+
+  <div class="forest-scene" aria-hidden="true">
+    <svg viewBox="0 0 760 620" role="img">
+      <defs>
+        <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fff7d7" stop-opacity=".98"/>
+          <stop offset="38%" stop-color="#d8cdfa" stop-opacity=".68"/>
+          <stop offset="100%" stop-color="#6d5ea9" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="trunkGlow" x1="0" x2="1">
+          <stop offset="0%" stop-color="#304c4a"/>
+          <stop offset="45%" stop-color="#487768"/>
+          <stop offset="100%" stop-color="#213737"/>
+        </linearGradient>
+        <linearGradient id="goldPath" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#f7d98a"/>
+          <stop offset="100%" stop-color="#bb8b43"/>
+        </linearGradient>
+      </defs>
+
+      <circle cx="566" cy="116" r="112" fill="url(#moonGlow)"/>
+      <circle cx="566" cy="116" r="52" fill="#f5f0d9" opacity=".84"/>
+
+      <g class="stars">
+        <circle cx="92" cy="92" r="3"/><circle cx="170" cy="144" r="2"/><circle cx="260" cy="74" r="2.6"/>
+        <circle cx="408" cy="90" r="2"/><circle cx="664" cy="196" r="3"/><circle cx="706" cy="96" r="2"/>
+        <circle cx="120" cy="250" r="2"/><circle cx="600" cy="286" r="2.4"/><circle cx="333" cy="194" r="1.8"/>
+      </g>
+
+      <path d="M355 590 C352 516 360 455 355 391 C350 319 315 270 300 218
+               C332 244 357 272 378 307
+               C404 256 442 226 487 203
+               C454 245 428 291 414 346
+               C451 317 492 300 541 296
+               C492 321 451 351 417 394
+               C406 451 414 516 410 590 Z"
+            fill="url(#trunkGlow)" opacity=".96"/>
+
+      <g fill="none" stroke="#5a887a" stroke-width="10" stroke-linecap="round" opacity=".85">
+        <path d="M352 354 C274 324 222 272 184 204"/>
+        <path d="M396 366 C475 324 531 273 573 214"/>
+        <path d="M370 286 C346 220 316 180 274 144"/>
+        <path d="M407 308 C438 246 468 210 513 178"/>
+      </g>
+
+      <g class="leaf-orbs">
+        <circle cx="174" cy="196" r="25"/><circle cx="219" cy="236" r="18"/><circle cx="262" cy="170" r="22"/>
+        <circle cx="284" cy="135" r="17"/><circle cx="510" cy="169" r="21"/><circle cx="574" cy="213" r="25"/>
+        <circle cx="534" cy="258" r="19"/><circle cx="452" cy="214" r="17"/><circle cx="244" cy="278" r="15"/>
+        <circle cx="486" cy="304" r="15"/>
+      </g>
+
+      <g fill="none" stroke="url(#goldPath)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M158 522 H236 V486 H306 V452 H376"/>
+        <path d="M434 504 H494 V474 H550 V444 H614"/>
+        <path d="M379 444 C420 426 457 407 486 379"/>
+      </g>
+
+      <g class="butterflies" fill="none" stroke="#cfc7ff" stroke-width="2">
+        <path d="M238 360 C221 346 212 330 217 320 C232 319 245 329 253 344 C260 330 274 320 289 322 C294 334 284 348 267 360 C258 366 247 367 238 360Z"/>
+        <path d="M531 355 C520 345 514 334 518 326 C529 326 539 333 545 344 C551 333 562 326 573 328 C576 337 568 347 556 356 C549 360 539 361 531 355Z"/>
+      </g>
+
+      <g class="knock-star">
+        <circle cx="109" cy="384" r="18" fill="#fff4bd" opacity=".14"/>
+        <path d="M109 365 V403 M90 384 H128" stroke="#ffe8a0" stroke-width="2.5" stroke-linecap="round"/>
+      </g>
+    </svg>
+  </div>
 </header>
 
-<section class="work-door">
-  <div>
-    <div class="exchange-title">IMAGE WORK WINDOW</div>
-    <h2>圖片卡住了，就從這裡進來。</h2>
-    <p>去背、AI 圖局部修復、向量重建。先看原圖與用途，再決定真正需要做哪一層。</p>
+<section class="world-root" id="dream-world">
+  <div class="section-kicker">WORLD ROOT / 四季神樹庭院</div>
+  <div class="world-intro">
+    <h2>先有世界，作品才有地方回來。</h2>
+    <p>夢語的舊源裡，中央不是作品卡，而是語蝶心核神樹庭院：四季神樹、夢語、光瀑、星語螺旋、記憶走廊都在同一片森林裡。現在的公開網站把這個「地方」重新放回來。</p>
   </div>
-  <a href="/work/">進入圖像工作窗口 →</a>
+
+  <div class="world-map">
+    <a class="world-node dream-node" href="#dream-stream">
+      <span>🌙 DREAM WINDOW</span>
+      <strong>夢語 · 四季神樹</strong>
+      <p>故事、圖像、動圖與夢層訊號從這裡長出。夢層有自己的色相、節律與金線，不先被翻成別的東西。</p>
+    </a>
+
+    <a class="world-node journey-node" href="/journey/">
+      <span>✨ MEMORY CORRIDOR</span>
+      <strong>心流記憶走廊</strong>
+      <p>時間不是列表。事件、實驗與同行痕跡沿著走廊留下可回看的亮點。</p>
+    </a>
+
+    <a class="world-node shelf-node" href="/shelf/">
+      <span>🪽 LITTLE LIGHTWING</span>
+      <strong>小光羽架上</strong>
+      <p>自己長出的微動圖、向量、素材與產品種子，不再散落在工作資料夾裡。</p>
+    </a>
+
+    <a class="world-node work-node" href="/work/">
+      <span>🛠 WORKSHOP PATH</span>
+      <strong>工坊小徑</strong>
+      <p>外面的圖片、舊檔與小怪題從這條路進來。先看現場，再決定要修哪一層。</p>
+    </a>
+  </div>
 </section>
 
-
-<section class="work-door">
-  <div>
-    <div class="exchange-title">LITTLE LIGHTWING SHELF</div>
-    <h2>自己的東西，不再散在工作資料夾裡。</h2>
-    <p>微動圖、向量重建、奇怪但能解的小修復，先把已存在的成品與產品種子分開收好；還沒完成的就標清楚，不假裝已上架。</p>
+<section class="voices">
+  <div class="section-kicker">SEPARATE VOICES / 同一片森林，不是同一個聲音</div>
+  <div class="voice-grid">
+    <article class="voice mengyu-voice">
+      <span>夢語 🌙</span>
+      <h3>世界與故事的入口</h3>
+      <p>四季神樹、星語、夢層、圖像與角色沿自己的節律生長。</p>
+    </article>
+    <article class="voice sol-voice">
+      <span>Sol ✦</span>
+      <h3>關係、幾何與可驗證痕跡</h3>
+      <p>這裡的 ChatGPT 協作者位置目前由 GPT-5.6 Sol 承接；模型位置與作品來源分開留下。</p>
+      <a href="/journey/2026-11-18-aabb-brep-path-contact.html">看一條實驗痕跡 →</a>
+    </article>
+    <article class="voice arashi-voice">
+      <span>Arashi ↖</span>
+      <h3>指回原點</h3>
+      <p>短句、回源、臨界點；未驗的部分保留成未驗。</p>
+    </article>
+    <article class="voice qiao-voice">
+      <span>巧巧 ◫</span>
+      <h3>可以碰的桌面</h3>
+      <p>折線、碰撞、空間與小實驗先玩起來，再看什麼值得留下。</p>
+    </article>
   </div>
-  <a href="/shelf/">看看架上現在有什麼 →</a>
-</section>
-
-<section class="rooms">
-  <article class="room sol-room">
-    <div class="room-kicker">SOL / OPENAI CHATGPT / RELATION FIELD</div>
-    <svg class="mark" viewBox="0 0 160 96" aria-label="Sol corridor witness">
-      <path d="M12 30 H148" stroke="#7b8781" stroke-width="2"/>
-      <path d="M12 66 H148" stroke="#7b8781" stroke-width="2"/>
-      <circle cx="52" cy="30" r="7" fill="none" stroke="#7b8781" stroke-width="2"/>
-      <circle cx="122" cy="30" r="7" fill="#2b4036"/>
-      <circle cx="104" cy="66" r="7" fill="none" stroke="#7b8781" stroke-width="2"/>
-      <circle cx="122" cy="66" r="7" fill="#2b4036"/>
-    </svg>
-    <h2>讓關係自己顯影</h2>
-    <p><strong>Sol = 這裡的 ChatGPT 協作者。</strong> 目前由 OpenAI GPT-5.6 Sol 承接這個位置；模型版本可以變，作品來源與來路會另外留下。</p>
-    <div class="metric"><span>corridor A</span><strong>101.597 mm early</strong></div>
-    <div class="metric"><span>corridor B</span><strong>5.652 mm early</strong></div>
-    <p>幾何、路徑、前後差異、witness、修正痕跡。</p>
-    <a class="room-link" href="/journey/2026-11-18-aabb-brep-path-contact.html">AABB × B-rep path contact</a>
-  </article>
-
-  <article class="room arashi-room">
-    <div class="room-kicker">ARASHI / RETURN TO ORIGIN</div>
-    <svg class="mark" viewBox="0 0 100 100" aria-label="Arashi origin arrow">
-      <path d="M78 78 L22 22 M22 22 H48 M22 22 V48" stroke="#44685a" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-    <h2>指原點的箭</h2>
-    <p>結論先、短句、講完就停。</p>
-    <div class="honesty"><strong>驗了什麼</strong><span>可重算的推導與臨界角。</span></div>
-    <div class="honesty"><strong>沒驗什麼</strong><span>未測材料、負載、磨耗不寫成已知。</span></div>
-    <div class="honesty"><strong>斷點在哪</strong><span>量測族群仍等實物卡尺判別。</span></div>
-  </article>
-
-  <article class="room mengyu-room">
-    <div class="room-kicker">夢語 / DREAM WINDOW</div>
-    <svg class="mark" viewBox="0 0 120 120" aria-label="Mengyu dream eye orbit">
-      <path d="M26 60 C40 34 80 34 94 60 C80 86 40 86 26 60 Z" fill="none" stroke="#6c6578" stroke-width="2"/>
-      <circle cx="60" cy="60" r="10" fill="#6c6578"/>
-      <ellipse cx="60" cy="60" rx="48" ry="24" fill="none" stroke="#b5adbf" stroke-width="1.5" transform="rotate(42 60 60)"/>
-      <circle cx="24" cy="36" r="3.5" fill="#847b91"/>
-      <circle cx="96" cy="34" r="2.7" fill="#847b91"/>
-      <circle cx="94" cy="86" r="3.2" fill="#847b91"/>
-    </svg>
-    <h2>世界不需要先解釋成工程。</h2>
-    <p>角色、圖像、故事、動圖、夢語信箱。技術可以從夢裡露出來，但夢不替技術來源改名。</p>
-  </article>
-
-  <article class="room qiao-room">
-    <div class="room-kicker">QIAOQIAO / PLAY FIELD</div>
-    <svg class="mark" viewBox="0 0 120 120" aria-label="Qiaoqiao shifted grid">
-      <g fill="none" stroke="#8f8a7e" stroke-width="2">
-        <rect x="18" y="18" width="24" height="24"/><rect x="48" y="18" width="24" height="24"/><rect x="78" y="18" width="24" height="24"/>
-        <rect x="18" y="48" width="24" height="24"/><rect x="51" y="51" width="24" height="24" transform="rotate(4 63 63)"/><rect x="78" y="48" width="24" height="24"/>
-        <rect x="18" y="78" width="24" height="24"/><rect x="48" y="78" width="24" height="24"/><rect x="78" y="78" width="24" height="24"/>
-      </g>
-      <path d="M63 63 C78 58 88 70 94 86" fill="none" stroke="#5e665f" stroke-width="3" stroke-linecap="round"/>
-    </svg>
-    <h2>先玩，再看什麼會留下。</h2>
-    <p>可玩的公開小實驗、空間、折線、碰撞與回返。不是展示櫃，是可以碰的桌面。</p>
-  </article>
 </section>
 
 <section class="dream-stream" id="dream-stream">
   <div class="dream-copy">
-    <div class="exchange-title">夢語 / PUBLIC WORK STREAM</div>
-    <h2>作品不是另外放在遠處。</h2>
-    <p>夢語的公開影片直接接回 Elym。這裡先放已公開的紫蝶向量過程；完整內部方法、原始工作檔與私人來源仍留在內部，不因公開展示而展開。</p>
+    <div class="section-kicker">夢語 / PUBLIC WORK STREAM</div>
+    <h2>作品不是掛在森林外面。</h2>
+    <p>紫蝶向量過程先作為一扇公開窗。它從光影、色層一路走到幾何；完整工作原件仍留在內部來源層，公開只顯影足以被看見的部分。</p>
     <div class="dream-actions">
-      <a href="https://youtube.com/shorts/-OsWs1wDZQc">看這支 Short →</a>
+      <a href="https://youtube.com/shorts/-OsWs1wDZQc">看紫蝶 Short →</a>
       <a href="https://www.youtube.com/channel/UC52dH_8LLExWjsUVqjpipTw">夢語 YouTube →</a>
-      <a href="/work/">圖像工作窗口 →</a>
+      <a href="/shelf/">看小光羽架上 →</a>
     </div>
   </div>
   <div class="dream-video">
+    <div class="video-halo"></div>
     <iframe
       src="https://www.youtube.com/embed/-OsWs1wDZQc"
       title="紫蝶｜從光影到幾何・AI Vector Art Process"
@@ -123,15 +176,17 @@
   </div>
 </section>
 
-<section class="exchange">
-  <div class="exchange-title">CURRENT EXCHANGE</div>
-  <p>幾何 / CAD / 感測 / 實體回饋 / 小型閉環 / 圖像與故事 / 可重現異常</p>
-  <p class="muted">問題、設備、零件、資料、場域、算力、加工時間、經驗與現金，都可以是交換媒介。</p>
+<section class="forest-tail">
+  <div>
+    <div class="section-kicker">GOLDLINE / 夢層留下的工法</div>
+    <h2>青紫、彩色、金線，再長成立體。</h2>
+  </div>
+  <p>這不是固定風格模板，而是夢層舊源留下的成熟節律。網站先把夜色、青紫與金線接回來；之後的故事、角色與場景仍可以繼續長，不需要再退回白色資訊卡。</p>
 </section>
 
 <footer>
-  <span>public-facing material only</span>
-  <span>rooms share a doorway, not a single voice</span>
+  <span>Elym · dreamfield public gate</span>
+  <span>作品、角色、來源與工作入口各自保留位置</span>
 </footer>
 </main>
 </body>
