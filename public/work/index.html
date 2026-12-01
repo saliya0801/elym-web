@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>圖像工作窗口｜Elym</title>
-<meta name="description" content="去背、AI 圖修復、向量重建。先看圖，再決定怎麼處理。">
+<meta name="description" content="去背、AI 圖修復、向量重建與像素重建。依圖片用途、輸出尺寸及編輯需求選擇製作方式。">
 <style>
 :root{color-scheme:dark;--ink:#f5f3e8;--muted:#bdc7c1;--line:rgba(228,199,126,.2);--gold:#e3c57c}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -20,7 +20,18 @@ h1{font-size:clamp(2.5rem,6.7vw,5.8rem);line-height:1.02;letter-spacing:-.065em;
 .hero-note strong{display:block;font-size:1.35rem;margin-bottom:8px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 .btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 16px;border-radius:11px;text-decoration:none;font-weight:750;border:1px solid var(--gold)}.btn.primary{background:var(--gold);color:#15201d}.btn.secondary{background:rgba(12,24,31,.6);color:var(--gold)}
 .section-title{display:flex;justify-content:space-between;align-items:end;gap:18px;margin:50px 0 15px}.section-title h2{font-size:clamp(1.45rem,3vw,2.15rem);letter-spacing:-.035em;margin:0}.section-title p{margin:0;color:var(--muted);max-width:520px}
-.services{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.rebuild-guide{border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,28px);background:rgba(12,27,34,.8)}
+.rebuild-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}
+.rebuild-item{padding:16px;border:1px solid var(--line);border-radius:15px;background:rgba(27,37,49,.7)}
+.rebuild-item h3{font-size:1.18rem;line-height:1.4;margin:6px 0 12px;color:var(--gold)}
+.rebuild-item p{margin:0 0 10px;color:var(--muted);font-size:.95rem}
+.rebuild-item p:last-child{margin:0}
+.rebuild-item strong{color:var(--ink)}
+.rebuild-note{border-top:1px solid var(--line);padding-top:14px;margin:14px 0 0;color:var(--muted)}
+.rebuild-note strong{color:var(--ink)}
+.raster{background:linear-gradient(135deg,rgba(49,73,78,.8),rgba(54,43,82,.8))}
+@media(max-width:820px){.rebuild-grid{grid-template-columns:1fr}}
 .service{border:1px solid var(--line);background:linear-gradient(155deg,rgba(12,31,34,.82),rgba(17,22,40,.76));border-radius:21px;padding:22px;display:flex;flex-direction:column;min-height:360px;box-shadow:0 20px 54px rgba(0,0,0,.18)}
 .service:nth-child(2){background:linear-gradient(155deg,rgba(52,38,36,.7),rgba(19,24,39,.78))}.service:nth-child(3){background:linear-gradient(155deg,rgba(44,35,70,.72),rgba(16,28,39,.8))}
 .service h3{font-size:1.45rem;line-height:1.18;letter-spacing:-.03em;margin:10px 0}.service p{color:var(--muted);margin:0 0 12px}.service ul{padding-left:1.15em;margin:6px 0 18px}.service li{margin:.28em 0}
@@ -41,6 +52,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:
   <a class="brand" href="/">Elym</a>
   <div class="navlinks">
     <a href="#services">能做什麼</a>
+    <a href="#rebuild">向量或像素？</a>
     <a href="#fit">適合什麼圖</a>
     <a href="/#dream-stream">先看作品</a>
     <a href="mailto:askelym@gmail.com">直接問圖</a>
@@ -51,20 +63,54 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:
   <div>
     <div class="eyebrow">ELYM / IMAGE WORK WINDOW</div>
     <h1>圖片卡住了？<br>把圖丟過來。</h1>
-    <p class="lead">不是把每張圖都塞進同一個自動流程。先看原圖、用途和真正壞掉的位置，再決定要去背、精修，還是重建成向量。</p>
+    <p class="lead">不是把每張圖都塞進同一個自動流程。先看原圖、用途和真正壞掉的位置，再決定要去背、精修、重建成向量，還是保留像素的光影與細節。</p>
     <div class="actions">
-      <a class="btn primary" href="mailto:askelym@gmail.com?subject=Elym%20圖片處理詢價&body=您好，想詢問圖片處理。%0A用途：%0A希望交付格式：%0A其他需求：%0A%0A我會另外附上圖片。">附圖詢問</a>
+      <a class="btn primary" href="mailto:askelym@gmail.com?subject=Elym%20圖片處理詢價&body=您好，想詢問圖片處理。%0A用途：%0A輸出尺寸／觀看距離：%0A是否需要改形、切割或雷雕：%0A希望交付格式（不確定可留空）：%0A其他需求：%0A%0A我會另外附上圖片。">附圖詢問</a>
       <a class="btn secondary" href="/services/cutout/">先玩去背預覽</a>
     </div>
   </div>
   <aside class="hero-note">
     <strong>先看圖，不先硬報一個假的價格。</strong>
-    <div>背景單純的基本去背可從 NT$30／張起；細線、透明材質、AI 瑕疵、向量重建等依圖判斷。小量一張也可以。</div>
+    <div>背景單純的基本去背可從 NT$30／張起；細線、透明材質、AI 瑕疵、向量與像素重建等依圖判斷。小量一張也可以。</div>
   </aside>
 </section>
 
+<div class="section-title" id="rebuild">
+  <h2>想放大圖片，就一定要做向量嗎？</h2>
+  <p>不一定。能改形的幾何路徑，和在指定尺寸看得清楚的光影細節，是兩種不同需求。</p>
+</div>
+<section class="rebuild-guide" aria-labelledby="rebuild-guide-title">
+  <h3 id="rebuild-guide-title">先選用途，再選重建方式</h3>
+  <div class="rebuild-grid">
+    <article class="rebuild-item">
+      <div class="tag">01 / VECTOR</div>
+      <h3>向量重建</h3>
+      <p><strong>想改形、改色、做加工。</strong>以可編輯路徑與封閉色面重建圖形。</p>
+      <p>適合 Logo、文字、線稿、刀模、雷雕與切割。依用途確認輪廓、孔洞與加工規格。</p>
+      <p>常見交付：AI、SVG、向量 PDF。</p>
+    </article>
+    <article class="rebuild-item">
+      <div class="tag">02 / RASTER</div>
+      <h3>像素重建</h3>
+      <p><strong>想放大印刷、保留質感。</strong>依目標尺寸重建像素、修復邊緣，保留材質、光影和細節。</p>
+      <p>適合照片、插畫、星海、森林、玻璃、毛髮與複雜 AI 生圖。</p>
+      <p>常見交付：PNG、TIFF 或依印刷需求確認格式。</p>
+    </article>
+    <article class="rebuild-item">
+      <div class="tag">03 / HYBRID</div>
+      <h3>混合重建</h3>
+      <p><strong>形狀要能編輯，質感也要保留。</strong>向量承接輪廓、文字與可編輯結構；像素承接複雜光影及紋理。</p>
+      <p>適合精細插畫、商品包裝、含透明材質的圖樣與有印刷加工需求的設計。</p>
+      <p>可依交付要求分開提供向量與像素圖層，或確認整合格式。</p>
+    </article>
+  </div>
+  <p class="rebuild-note"><strong>同一粒沙，放大可能像月球，縮小卻只是一個點。</strong>細節是否需要保留，要看實際輸出尺寸與觀看距離。向量幾何可以縮放，但不代表所有複雜光效與材質都適合轉成路徑；像素重建也不能保證找回原圖沒有記錄的真實細節。</p>
+  <p class="rebuild-note">AI、SVG 或 PDF 只是檔案格式；把像素圖嵌進向量檔，不等於真正的可編輯向量。若只需要印刷清晰，不必為不需要的向量路徑多花成本。不確定時，附上原圖、預計成品尺寸和用途，再一起判斷。</p>
+  <div class="actions"><a class="btn secondary" href="mailto:askelym@gmail.com?subject=向量或像素重建評估&amp;body=您好，想詢問重建方式。%0A用途：%0A輸出尺寸：%0A是否需要改形或加工：%0A希望保留的細節：%0A%0A我會另外附上原圖。">請協助判斷重建方式</a></div>
+</section>
+
 <div class="section-title" id="services">
-  <h2>三個工作入口</h2>
+  <h2>四個工作入口</h2>
   <p>同一張圖可能跨兩層以上。先保留原圖，再做需要的處理，不把中間方法冒充成最終成品。</p>
 </div>
 
@@ -130,6 +176,32 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:
     <div class="price">看圖與用途報價</div>
     <a class="more" href="mailto:askelym@gmail.com?subject=向量重建詢價">寄圖判斷 →</a>
   </article>
+
+  <article class="service">
+    <div class="tag">04 / RASTER REBUILD</div>
+    <div class="diagram raster" aria-hidden="true">
+      <svg viewBox="0 0 320 110">
+        <defs><radialGradient id="rebuildLight"><stop stop-color="#fff4c8"/><stop offset=".45" stop-color="#b4a7ec"/><stop offset="1" stop-color="#263b52"/></radialGradient></defs>
+        <circle cx="72" cy="55" r="34" fill="url(#rebuildLight)"/>
+        <path d="M118 55h40m-8-7 8 7-8 7" fill="none" stroke="#e3c57c" stroke-width="2"/>
+        <g transform="translate(179 15)">
+          <rect width="80" height="80" rx="5" fill="#263b52"/>
+          <g fill="#555477"><path d="M20 0h40v20H20zM0 20h20v40H0zM60 20h20v40H60zM20 60h40v20H20z"/></g>
+          <g fill="#a5a0d3"><path d="M20 20h40v40H20z"/></g>
+          <rect x="30" y="30" width="20" height="20" fill="#fff4c8"/>
+        </g>
+      </svg>
+    </div>
+    <h3>像素重建與尺寸評估</h3>
+    <p>保留圖片的光影與材質，以預計輸出的大小為準，評估放大、局部修復或重新渲染的方式。不必每張圖都描成向量。</p>
+    <ul>
+      <li>複雜插畫、AI 生圖與印刷尺寸評估</li>
+      <li>依原圖確認能保留及需重建的細節</li>
+      <li>需要可編輯輪廓時，可另評估混合重建</li>
+    </ul>
+    <div class="price">依原圖與輸出需求評估報價</div>
+    <a class="more" href="mailto:askelym@gmail.com?subject=像素重建與印刷尺寸評估">寄圖判斷 →</a>
+  </article>
 </section>
 
 <div class="section-title">
@@ -159,10 +231,10 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:
 </div>
 
 <section class="flow">
-  <div class="step"><span>01</span><strong>附原圖</strong><div>說明用途與希望的交付格式。</div></div>
+  <div class="step"><span>01</span><strong>附原圖</strong><div>說明用途、成品尺寸，以及是否需要可編輯路徑。</div></div>
   <div class="step"><span>02</span><strong>先判斷</strong><div>確認工作層次、價格、交期與修改範圍。</div></div>
   <div class="step"><span>03</span><strong>處理</strong><div>保留原件，針對需要的位置工作。</div></div>
-  <div class="step"><span>04</span><strong>交付</strong><div>依約交付 PNG、AI、SVG 或事先確認的格式。</div></div>
+  <div class="step"><span>04</span><strong>交付</strong><div>依約交付像素、向量或混合檔案，確認成品尺寸與用途。</div></div>
 </section>
 
 <section class="contact">
