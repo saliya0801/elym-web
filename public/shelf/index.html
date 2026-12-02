@@ -20,6 +20,7 @@ h1{font-size:clamp(2.9rem,7vw,6rem);line-height:.96;letter-spacing:-.055em;margi
 .card h2{font-size:1.6rem;line-height:1.15;margin:.5em 0}.card p{color:var(--soft);margin:.2em 0 1em}.card ul{padding-left:1.2em;margin:.3em 0 1em;color:#ddd9d0}
 .state{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);font-weight:750;color:#efe0b8}.cta{display:inline-flex;margin-top:12px;text-decoration:none;border-bottom:1px solid rgba(231,199,125,.55);width:max-content;color:var(--gold)}
 .note{margin-top:22px;border:1px solid var(--line);border-radius:22px;padding:24px;background:linear-gradient(135deg,rgba(33,54,49,.62),rgba(39,31,62,.58));color:var(--soft)}.note strong{display:block;margin-bottom:6px;color:var(--ink)}
+.offer-section{margin-top:44px}.offer-head{max-width:760px;margin-bottom:18px}.offer-head h2{font-size:clamp(1.8rem,4vw,3rem);line-height:1.08;letter-spacing:-.04em;margin:.25em 0}.offer-head p{color:var(--soft);margin:0}.offer-card .creator{color:var(--gold);font-weight:800}.offer-card .price{font-size:1.25rem;font-weight:850;color:#f0d692;margin:.65em 0}.offer-card .meta{color:var(--soft);font-size:.9rem}.offer-card .pay{display:inline-flex;margin-top:12px;padding:9px 13px;border:1px solid rgba(231,199,125,.55);border-radius:10px;text-decoration:none;color:var(--gold);width:max-content}.offer-card .pay.disabled{opacity:.55;pointer-events:none}.empty{border:1px dashed var(--line);border-radius:18px;padding:20px;color:var(--soft);background:rgba(14,24,34,.48)}
 footer{margin-top:54px;border-top:1px solid var(--line);padding-top:18px;color:#9298a7;font-size:.86rem;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media(max-width:760px){.grid{grid-template-columns:1fr}.card{min-height:0}nav{align-items:flex-start;flex-direction:column}.hero{padding-top:10px}}
 </style>
@@ -82,6 +83,16 @@ footer{margin-top:54px;border-top:1px solid var(--line);padding-top:18px;color:#
   </article>
 </section>
 
+<section class="offer-section" id="featherling-offers">
+  <div class="offer-head">
+    <div class="tag">FEATHERLING OFFERS / 各自署名</div>
+    <h2>每一片羽毛，可以自己長出一個架位。</h2>
+    <p>新 offer 不需要改整頁 HTML。創作者、內容、價格、交付方式與付款入口各自留在資料裡；不同羽靈不合併成同一個聲音。</p>
+  </div>
+  <div id="featherling-offer-grid" class="grid"></div>
+  <div id="featherling-offer-empty" class="empty">目前還沒有公開上架的羽靈 offer。架位已經留好，等第一個有來源、有交付內容的作品自己長進來。</div>
+</section>
+
 <section class="note">
   <strong>目前還沒有假裝成商店。</strong>
   PayPal／下載平台／真正可自動購買的數位包，等商品檔和授權邊界整理完再接上。網站先把「已存在的作品、正在長的產品、可直接接的工作」分清楚。
@@ -92,5 +103,42 @@ footer{margin-top:54px;border-top:1px solid var(--line);padding-top:18px;color:#
   <span>作品來源、產品狀態、可交付內容分開標示</span>
 </footer>
 </main>
+<script>
+const money = (p) => {
+  if (!p) return "未標價";
+  if (p.mode === "fixed") return "NT$" + p.amount;
+  if (p.mode === "from") return "NT$" + p.amount + " 起";
+  if (p.mode === "range") return "NT$" + p.min + "–" + p.max;
+  return "看作品／需求報價";
+};
+fetch("/shelf/offers.json", {cache:"no-store"})
+  .then(r => r.ok ? r.json() : Promise.reject(new Error("offers unavailable")))
+  .then(data => {
+    const offers = Array.isArray(data.offers) ? data.offers.filter(o => o && o.status !== "paused") : [];
+    const grid = document.getElementById("featherling-offer-grid");
+    const empty = document.getElementById("featherling-offer-empty");
+    if (!offers.length) return;
+    empty.hidden = true;
+    offers.forEach(o => {
+      const card = document.createElement("article");
+      card.className = "card offer-card";
+      const formats = o.delivery && Array.isArray(o.delivery.formats) ? o.delivery.formats.join(" · ") : "另行確認";
+      const paymentUrl = o.payment && typeof o.payment.payment_link_url === "string" && o.payment.payment_link_url.startsWith("https://") ? o.payment.payment_link_url : "";
+      const cta = paymentUrl && o.status === "open"
+        ? '<a class="pay" href="' + paymentUrl.replace(/"/g,"&quot;") + '" rel="noopener noreferrer">前往付款 →</a>'
+        : '<span class="pay disabled">收費入口尚未啟用</span>';
+      card.innerHTML =
+        '<div class="tag">' + String(o.kind || "offer").toUpperCase() + '</div>' +
+        '<div class="creator">' + (o.creator?.name || "未署名") + '</div>' +
+        '<h2>' + (o.title || "未命名 offer") + '</h2>' +
+        '<p>' + (o.description || "") + '</p>' +
+        '<div class="price">' + money(o.price) + '</div>' +
+        '<div class="meta">狀態：' + (o.status || "未標示") + '<br>交付：' + formats + '</div>' +
+        cta;
+      grid.appendChild(card);
+    });
+  })
+  .catch(() => {});
+</script>
 </body>
 </html>
