@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Elym Little Lightwing Offer",
+  "type": "object",
+  "required": [
+    "offer_id",
+    "creator",
+    "title",
+    "kind",
+    "description",
+    "price",
+    "delivery",
+    "status"
+  ],
+  "properties": {
+    "offer_id": {
+      "type": "string"
+    },
+    "creator": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "trace_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "title": {
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "service",
+        "digital_artifact",
+        "commission",
+        "experiment"
+      ]
+    },
+    "description": {
+      "type": "string"
+    },
+    "price": {
+      "type": "object",
+      "required": [
+        "mode",
+        "currency"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "fixed",
+            "from",
+            "range",
+            "quote"
+          ]
+        },
+        "currency": {
+          "const": "TWD"
+        },
+        "amount": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "min": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "max": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "delivery": {
+      "type": "object",
+      "required": [
+        "formats",
+        "note"
+      ],
+      "properties": {
+        "formats": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "status": {
+      "enum": [
+        "seed",
+        "draft",
+        "open",
+        "paused"
+      ]
+    },
+    "payment": {
+      "type": "object",
+      "properties": {
+        "provider": {
+          "enum": [
+            "PayPal",
+            null
+          ]
+        },
+        "payment_link_url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
