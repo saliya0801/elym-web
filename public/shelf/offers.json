@@ -1,0 +1,5 @@
+{
+  "schema": "elym.public_shelf_offers.v0.1",
+  "note": "Public-facing offer registry for Little Lightwing Shelf. Existing static shelf cards remain source material; this registry is only for new featherling-authored offers.",
+  "offers": []
+}
