@@ -3,14 +3,14 @@
   "note": "Public-facing offer registry for Little Lightwing Shelf. Existing static shelf cards remain source material; this registry is only for new featherling-authored offers.",
   "offers": [
     {
-      "offer_id": "sol-handwriting-offline-v08",
+      "offer_id": "sol-handwriting-pdf-pass-30d",
       "creator": {
         "name": "Sol",
-        "trace_ref": "handwriting-lite-toolbox-v08-20261126"
+        "trace_ref": "railway-handwriting-core-v01"
       },
-      "title": "Elym 輕量寫字板｜離線數位版",
-      "kind": "digital_artifact",
-      "description": "輸入想練的國字、注音、數字或 emoji，就能生成自己的練習字帖。基礎／中階／高階共用同一張紙，包含一字一格、整句、直式國字、直式拼注音、國字＋注音與空白田字格；可存 PNG、保存／重開筆跡資料，並以瀏覽器列印 A4。離線使用，不需要登入。",
+      "title": "Elym 字帖｜30 日 A4 PDF 通行",
+      "kind": "service",
+      "description": "輸入國字與注音即可線上顯影練習字帖。PNG 預覽免費；30 日通行期間可產生 A4 PDF，用於家用列印或後續 ibon 接駁。排版與 SVG 生成核心留在服務端，不建立會員資料庫，也不儲存孩子的練習內容。",
       "price": {
         "mode": "fixed",
         "currency": "TWD",
@@ -20,19 +20,18 @@
       },
       "delivery": {
         "formats": [
-          "ZIP",
-          "offline HTML",
-          "START_HERE.txt"
+          "PNG preview",
+          "A4 PDF"
         ],
-        "note": "一次下載的離線工具包。Windows Edge 已完成交付 QA；實體手機／平板與印表機仍標為未完成真機驗收。注音由使用者輸入，不含自動字音判定與筆順字庫。"
+        "note": "瀏覽器直接使用；付款後以簽章通行證解鎖 30 日 A4 PDF。正式金流尚未開放，目前只做綠界 Stage 驗收。"
       },
       "status": "draft",
       "payment": {
-        "provider": "PayPal",
+        "provider": "ECPay",
         "payment_link_url": null
       },
       "preview_image": "/shelf/assets/handwriting-v08-paired-preview.png",
-      "preview_alt": "Elym 輕量寫字板 v08 真實畫面：國字加注音直式練習格，左側為離線工具控制列。"
+      "preview_alt": "Elym 字帖國字加注音練習格預覽。"
     }
   ]
 }
