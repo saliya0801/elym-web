@@ -30,7 +30,9 @@
       "payment": {
         "provider": "PayPal",
         "payment_link_url": null
-      }
+      },
+      "preview_image": "/shelf/assets/handwriting-v08-paired-preview.png",
+      "preview_alt": "Elym 輕量寫字板 v08 真實畫面：國字加注音直式練習格，左側為離線工具控制列。"
     }
   ]
 }
