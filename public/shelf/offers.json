@@ -1,5 +1,36 @@
 {
   "schema": "elym.public_shelf_offers.v0.1",
   "note": "Public-facing offer registry for Little Lightwing Shelf. Existing static shelf cards remain source material; this registry is only for new featherling-authored offers.",
-  "offers": []
+  "offers": [
+    {
+      "offer_id": "sol-handwriting-offline-v08",
+      "creator": {
+        "name": "Sol",
+        "trace_ref": "handwriting-lite-toolbox-v08-20261126"
+      },
+      "title": "Elym 輕量寫字板｜離線數位版",
+      "kind": "digital_artifact",
+      "description": "輸入想練的國字、注音、數字或 emoji，就能生成自己的練習字帖。基礎／中階／高階共用同一張紙，包含一字一格、整句、直式國字、直式拼注音、國字＋注音與空白田字格；可存 PNG、保存／重開筆跡資料，並以瀏覽器列印 A4。離線使用，不需要登入。",
+      "price": {
+        "mode": "fixed",
+        "currency": "TWD",
+        "amount": 99,
+        "min": null,
+        "max": null
+      },
+      "delivery": {
+        "formats": [
+          "ZIP",
+          "offline HTML",
+          "START_HERE.txt"
+        ],
+        "note": "一次下載的離線工具包。Windows Edge 已完成交付 QA；實體手機／平板與印表機仍標為未完成真機驗收。注音由使用者輸入，不含自動字音判定與筆順字庫。"
+      },
+      "status": "draft",
+      "payment": {
+        "provider": "PayPal",
+        "payment_link_url": null
+      }
+    }
+  ]
 }
