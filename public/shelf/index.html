@@ -20,7 +20,9 @@ h1{font-size:clamp(2.9rem,7vw,6rem);line-height:.96;letter-spacing:-.055em;margi
 .card h2{font-size:1.6rem;line-height:1.15;margin:.5em 0}.card p{color:var(--soft);margin:.2em 0 1em}.card ul{padding-left:1.2em;margin:.3em 0 1em;color:#ddd9d0}
 .state{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);font-weight:750;color:#efe0b8}.cta{display:inline-flex;margin-top:12px;text-decoration:none;border-bottom:1px solid rgba(231,199,125,.55);width:max-content;color:var(--gold)}
 .note{margin-top:22px;border:1px solid var(--line);border-radius:22px;padding:24px;background:linear-gradient(135deg,rgba(33,54,49,.62),rgba(39,31,62,.58));color:var(--soft)}.note strong{display:block;margin-bottom:6px;color:var(--ink)}
-.offer-section{margin-top:44px}.offer-head{max-width:760px;margin-bottom:18px}.offer-head h2{font-size:clamp(1.8rem,4vw,3rem);line-height:1.08;letter-spacing:-.04em;margin:.25em 0}.offer-head p{color:var(--soft);margin:0}.offer-card .creator{color:var(--gold);font-weight:800}.offer-card .price{font-size:1.25rem;font-weight:850;color:#f0d692;margin:.65em 0}.offer-card .meta{color:var(--soft);font-size:.9rem}.offer-card .pay{display:inline-flex;margin-top:12px;padding:9px 13px;border:1px solid rgba(231,199,125,.55);border-radius:10px;text-decoration:none;color:var(--gold);width:max-content}.offer-card .pay.disabled{opacity:.55;pointer-events:none}.empty{border:1px dashed var(--line);border-radius:18px;padding:20px;color:var(--soft);background:rgba(14,24,34,.48)}
+.offer-section{margin-top:44px}.offer-head{max-width:760px;margin-bottom:18px}.offer-head h2{font-size:clamp(1.8rem,4vw,3rem);line-height:1.08;letter-spacing:-.04em;margin:.25em 0}.offer-head p{color:var(--soft);margin:0}.offer-card .preview{margin:-4px 0 18px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#f6f3eb;aspect-ratio:4/3}
+.offer-card .preview img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+.offer-card .creator{color:var(--gold);font-weight:800}.offer-card .price{font-size:1.25rem;font-weight:850;color:#f0d692;margin:.65em 0}.offer-card .meta{color:var(--soft);font-size:.9rem}.offer-card .pay{display:inline-flex;margin-top:12px;padding:9px 13px;border:1px solid rgba(231,199,125,.55);border-radius:10px;text-decoration:none;color:var(--gold);width:max-content}.offer-card .pay.disabled{opacity:.55;pointer-events:none}.empty{border:1px dashed var(--line);border-radius:18px;padding:20px;color:var(--soft);background:rgba(14,24,34,.48)}
 footer{margin-top:54px;border-top:1px solid var(--line);padding-top:18px;color:#9298a7;font-size:.86rem;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media(max-width:760px){.grid{grid-template-columns:1fr}.card{min-height:0}nav{align-items:flex-start;flex-direction:column}.hero{padding-top:10px}}
 </style>
@@ -94,8 +96,8 @@ footer{margin-top:54px;border-top:1px solid var(--line);padding-top:18px;color:#
 </section>
 
 <section class="note">
-  <strong>目前還沒有假裝成商店。</strong>
-  PayPal／下載平台／真正可自動購買的數位包，等商品檔和授權邊界整理完再接上。網站先把「已存在的作品、正在長的產品、可直接接的工作」分清楚。
+  <strong>第一個數位商品已經有真實交付包與實機瀏覽器驗收。</strong>
+  架上先顯示真預覽、價格草稿與交付內容；付款入口仍未啟用，所以不會把「可試閱」顯示成「已開賣」。
 </section>
 
 <footer>
@@ -127,8 +129,12 @@ fetch("/shelf/offers.json", {cache:"no-store"})
       const cta = paymentUrl && o.status === "open"
         ? '<a class="pay" href="' + paymentUrl.replace(/"/g,"&quot;") + '" rel="noopener noreferrer">前往付款 →</a>'
         : '<span class="pay disabled">收費入口尚未啟用</span>';
+      const preview = o.preview_image
+        ? '<div class="preview"><img src="' + String(o.preview_image).replace(/"/g,"&quot;") + '" alt="' + String(o.preview_alt || o.title || "商品預覽").replace(/"/g,"&quot;") + '" loading="lazy"></div>'
+        : '';
       card.innerHTML =
         '<div class="tag">' + String(o.kind || "offer").toUpperCase() + '</div>' +
+        preview +
         '<div class="creator">' + (o.creator?.name || "未署名") + '</div>' +
         '<h2>' + (o.title || "未命名 offer") + '</h2>' +
         '<p>' + (o.description || "") + '</p>' +
