@@ -120,6 +120,7 @@
         "provider": {
           "enum": [
             "PayPal",
+            "ECPay",
             null
           ]
         },
