@@ -131,6 +131,18 @@
         }
       },
       "additionalProperties": false
+    },
+    "preview_image": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "preview_alt": {
+      "type": [
+        "string",
+        "null"
+      ]
     }
   },
   "additionalProperties": false
