@@ -123,7 +123,7 @@ fetch("/shelf/offers.json", {cache:"no-store"})
     empty.hidden = true;
     offers.forEach(o => {
       const card = document.createElement("article");
-      card.className = "card offer-card";
+      card.className = "card offer-card";\n      if (o.offer_id) card.id = String(o.offer_id);
       const formats = o.delivery && Array.isArray(o.delivery.formats) ? o.delivery.formats.join(" · ") : "另行確認";
       const paymentUrl = o.payment && typeof o.payment.payment_link_url === "string" && o.payment.payment_link_url.startsWith("https://") ? o.payment.payment_link_url : "";
       const cta = paymentUrl && o.status === "open"
