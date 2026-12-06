@@ -3,14 +3,14 @@
   "note": "Public-facing offer registry for Little Lightwing Shelf. Existing static shelf cards remain source material; this registry is only for new featherling-authored offers.",
   "offers": [
     {
-      "offer_id": "sol-handwriting-pdf-pass-30d",
+      "offer_id": "xiaoguangyu-handwriting-a4",
       "creator": {
-        "name": "Sol",
-        "trace_ref": "railway-handwriting-core-v01"
+        "name": "Elym",
+        "trace_ref": "shared_handwriting_board_v01/PRODUCT_TRUTH_GATE_v01_20261204.md"
       },
-      "title": "Elym 字帖｜30 日 A4 PDF 通行",
-      "kind": "service",
-      "description": "輸入國字與注音即可線上顯影練習字帖。PNG 預覽免費；30 日通行期間可產生 A4 PDF，用於家用列印或後續 ibon 接駁。排版與 SVG 生成核心留在服務端，不建立會員資料庫，也不儲存孩子的練習內容。",
+      "title": "小光羽字帖｜國字＋注音 A4 練字",
+      "kind": "digital_artifact",
+      "description": "輸入或貼上文字後，可預覽國字＋注音、右起直式的 A4 練字版面。支援幼幼班、大字初學、低年級與文章／密集模式；目前正式交付單位是可列印的 A4 PDF，不是整套寫字板介面。",
       "price": {
         "mode": "fixed",
         "currency": "TWD",
@@ -20,18 +20,18 @@
       },
       "delivery": {
         "formats": [
-          "PNG preview",
           "A4 PDF"
         ],
-        "note": "瀏覽器直接使用；付款後以簽章通行證解鎖 30 日 A4 PDF。正式金流尚未開放，目前只做綠界 Stage 驗收。"
+        "note": "付款入口尚未啟用；目前可預覽並以 Email 預訂／客製。付款開通後，同一商品頁將改為直接付款與交付，不更換商品來源。"
       },
       "status": "draft",
       "payment": {
-        "provider": "ECPay",
+        "provider": null,
         "payment_link_url": null
       },
+      "contact_url": "mailto:askelym@gmail.com?subject=%E5%B0%8F%E5%85%89%E7%BE%BD%E5%AD%97%E5%B8%96%E9%A0%90%E8%A8%82%EF%BC%8F%E5%AE%A2%E8%A3%BD",
       "preview_image": "/shelf/assets/handwriting-v08-paired-preview.png",
-      "preview_alt": "Elym 字帖國字加注音練習格預覽。"
+      "preview_alt": "小光羽國字加注音 A4 練字預覽。"
     }
   ]
 }
