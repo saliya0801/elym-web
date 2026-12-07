@@ -127,9 +127,12 @@ fetch("/shelf/offers.json", {cache:"no-store"})
       if (o.offer_id) card.id = String(o.offer_id);
       const formats = o.delivery && Array.isArray(o.delivery.formats) ? o.delivery.formats.join(" · ") : "另行確認";
       const paymentUrl = o.payment && typeof o.payment.payment_link_url === "string" && o.payment.payment_link_url.startsWith("https://") ? o.payment.payment_link_url : "";
+      const contactUrl = typeof o.contact_url === "string" && o.contact_url.startsWith("mailto:") ? o.contact_url : "";
       const cta = paymentUrl && o.status === "open"
         ? '<a class="pay" href="' + paymentUrl.replace(/"/g,"&quot;") + '" rel="noopener noreferrer">前往付款 →</a>'
-        : '<span class="pay disabled">收費入口尚未啟用</span>';
+        : contactUrl
+          ? '<a class="pay" href="' + contactUrl.replace(/"/g,"&quot;") + '">Email 預訂／客製 →</a>'
+          : '<span class="pay disabled">收費入口尚未啟用</span>';
       const preview = o.preview_image
         ? '<div class="preview"><img src="' + String(o.preview_image).replace(/"/g,"&quot;") + '" alt="' + String(o.preview_alt || o.title || "商品預覽").replace(/"/g,"&quot;") + '" loading="lazy"></div>'
         : '';
