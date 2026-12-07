@@ -34,7 +34,7 @@ footer{margin-top:54px;border-top:1px solid var(--line);padding-top:18px;color:#
   <div class="links">
     <a href="/work/">工作窗口</a>
     <a href="/#dream-stream">夢語作品流</a>
-    <a href="mailto:askelym@gmail.com">聯絡</a>
+    <a href="#contact">聯絡</a>
   </div>
 </nav>
 
@@ -55,7 +55,7 @@ footer{margin-top:54px;border-top:1px solid var(--line);padding-top:18px;color:#
       <li>保留原構圖與主體，不亂改角色</li>
     </ul>
     <div class="state">狀態：產品種子已建立，先以小量委託測試。</div>
-    <a class="cta" href="mailto:askelym@gmail.com?subject=Micro%20Motion%20%E5%BE%AE%E5%8B%95%E6%80%8B%E8%A9%A2%E5%95%8F">寄一張圖試試 →</a>
+    <a class="cta" href="#contact">寄一張圖試試 →</a>
   </article>
 
   <article class="card">
@@ -100,6 +100,15 @@ footer{margin-top:54px;border-top:1px solid var(--line);padding-top:18px;color:#
   架上先顯示真預覽、價格草稿與交付內容；付款入口仍未啟用，所以不會把「可試閱」顯示成「已開賣」。
 </section>
 
+<section class="note" id="contact">
+  <strong>聯絡 Email</strong>
+  <div class="contact-value">askelym@gmail.com</div>
+  <div class="contact-row">
+    <button class="contact-copy" type="button" data-copy="askelym@gmail.com">複製 Email</button>
+    <span class="copy-status" aria-live="polite"></span>
+  </div>
+</section>
+
 <footer>
   <span>小光羽架上 · Elym</span>
   <span>作品來源、產品狀態、可交付內容分開標示</span>
@@ -131,6 +140,10 @@ const copyText = async (text, statusEl) => {
     window.prompt("請複製：", text);
   }
 };
+document.querySelectorAll('.contact-copy').forEach(btn => btn.addEventListener('click', () => {
+  const scope = btn.closest('.contact-panel, .note, .card') || document;
+  copyText(btn.dataset.copy || "", scope.querySelector('.copy-status'));
+}));
 fetch("/shelf/offers.json", {cache:"no-store"})
   .then(r => r.ok ? r.json() : Promise.reject(new Error("offers unavailable")))
   .then(data => {
