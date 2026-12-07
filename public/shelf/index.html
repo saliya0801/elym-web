@@ -22,7 +22,7 @@ h1{font-size:clamp(2.9rem,7vw,6rem);line-height:.96;letter-spacing:-.055em;margi
 .note{margin-top:22px;border:1px solid var(--line);border-radius:22px;padding:24px;background:linear-gradient(135deg,rgba(33,54,49,.62),rgba(39,31,62,.58));color:var(--soft)}.note strong{display:block;margin-bottom:6px;color:var(--ink)}
 .offer-section{margin-top:44px}.offer-head{max-width:760px;margin-bottom:18px}.offer-head h2{font-size:clamp(1.8rem,4vw,3rem);line-height:1.08;letter-spacing:-.04em;margin:.25em 0}.offer-head p{color:var(--soft);margin:0}.offer-card .preview{margin:-4px 0 18px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#f6f3eb;aspect-ratio:4/3}
 .offer-card .preview img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
-.offer-card .creator{color:var(--gold);font-weight:800}.offer-card .price{font-size:1.25rem;font-weight:850;color:#f0d692;margin:.65em 0}.offer-card .meta{color:var(--soft);font-size:.9rem}.offer-card .pay{display:inline-flex;margin-top:12px;padding:9px 13px;border:1px solid rgba(231,199,125,.55);border-radius:10px;text-decoration:none;color:var(--gold);width:max-content}.offer-card .pay.disabled{opacity:.55;pointer-events:none}.empty{border:1px dashed var(--line);border-radius:18px;padding:20px;color:var(--soft);background:rgba(14,24,34,.48)}
+.offer-card .creator{color:var(--gold);font-weight:800}.offer-card .price{font-size:1.25rem;font-weight:850;color:#f0d692;margin:.65em 0}.offer-card .meta{color:var(--soft);font-size:.9rem}.offer-card .pay{display:inline-flex;margin-top:12px;padding:9px 13px;border:1px solid rgba(231,199,125,.55);border-radius:10px;text-decoration:none;color:var(--gold);width:max-content;background:transparent;font:inherit;cursor:pointer}.offer-card .pay.disabled{opacity:.55;pointer-events:none}.contact-panel{margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:14px;background:rgba(7,18,26,.62)}.contact-panel[hidden]{display:none}.contact-panel b{display:block;margin-bottom:6px}.contact-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}.contact-value{color:var(--soft);font-size:.9rem;word-break:break-all}.contact-copy,.contact-mail{display:inline-flex;padding:7px 10px;border:1px solid rgba(231,199,125,.42);border-radius:9px;background:transparent;color:var(--gold);font:inherit;cursor:pointer;text-decoration:none}.copy-status{font-size:.82rem;color:#9dc7b4}.empty{border:1px dashed var(--line);border-radius:18px;padding:20px;color:var(--soft);background:rgba(14,24,34,.48)}
 footer{margin-top:54px;border-top:1px solid var(--line);padding-top:18px;color:#9298a7;font-size:.86rem;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media(max-width:760px){.grid{grid-template-columns:1fr}.card{min-height:0}nav{align-items:flex-start;flex-direction:column}.hero{padding-top:10px}}
 </style>
@@ -113,6 +113,24 @@ const money = (p) => {
   if (p.mode === "range") return "NT$" + p.min + "–" + p.max;
   return "看作品／需求報價";
 };
+const parseMailto = (url) => {
+  try {
+    if (!url || !url.startsWith("mailto:")) return null;
+    const raw = url.slice(7);
+    const q = raw.indexOf("?");
+    const email = decodeURIComponent(q >= 0 ? raw.slice(0,q) : raw);
+    const params = new URLSearchParams(q >= 0 ? raw.slice(q+1) : "");
+    return {email, subject: params.get("subject") || "", body: params.get("body") || ""};
+  } catch { return null; }
+};
+const copyText = async (text, statusEl) => {
+  try {
+    await navigator.clipboard.writeText(text);
+    if (statusEl) statusEl.textContent = "已複製";
+  } catch {
+    window.prompt("請複製：", text);
+  }
+};
 fetch("/shelf/offers.json", {cache:"no-store"})
   .then(r => r.ok ? r.json() : Promise.reject(new Error("offers unavailable")))
   .then(data => {
@@ -128,11 +146,28 @@ fetch("/shelf/offers.json", {cache:"no-store"})
       const formats = o.delivery && Array.isArray(o.delivery.formats) ? o.delivery.formats.join(" · ") : "另行確認";
       const paymentUrl = o.payment && typeof o.payment.payment_link_url === "string" && o.payment.payment_link_url.startsWith("https://") ? o.payment.payment_link_url : "";
       const contactUrl = typeof o.contact_url === "string" && o.contact_url.startsWith("mailto:") ? o.contact_url : "";
+      const contact = parseMailto(contactUrl);
+      const panelId = "contact-" + String(o.offer_id || Math.random().toString(36).slice(2));
       const cta = paymentUrl && o.status === "open"
         ? '<a class="pay" href="' + paymentUrl.replace(/"/g,"&quot;") + '" rel="noopener noreferrer">前往付款 →</a>'
-        : contactUrl
-          ? '<a class="pay" href="' + contactUrl.replace(/"/g,"&quot;") + '">Email 預訂／客製 →</a>'
+        : contact
+          ? '<button class="pay contact-open" type="button" data-panel="' + panelId.replace(/"/g,"&quot;") + '">Email 預訂／客製 →</button>'
           : '<span class="pay disabled">收費入口尚未啟用</span>';
+      const defaultBody = '預訂／客製需求：\\n\\n想練的內容：\\n適用年級／模式：\\n字色（閱讀黑字／描寫淡字／空白練習）：\\n其他需求：';
+      const contactPanel = contact
+        ? '<div class="contact-panel" id="' + panelId.replace(/"/g,"&quot;") + '" hidden>' +
+          '<b>不用登入也能先把聯絡資料拿走</b>' +
+          '<div class="contact-value">收件：' + contact.email.replace(/&/g,"&amp;").replace(/</g,"&lt;") + '</div>' +
+          '<div class="contact-value">主旨：' + (contact.subject || '小光羽字帖預訂／客製').replace(/&/g,"&amp;").replace(/</g,"&lt;") + '</div>' +
+          '<div class="contact-row">' +
+            '<button class="contact-copy" type="button" data-copy="' + contact.email.replace(/"/g,"&quot;") + '">複製 Email</button>' +
+            '<button class="contact-copy" type="button" data-copy="' + (contact.subject || '小光羽字帖預訂／客製').replace(/"/g,"&quot;") + '">複製主旨</button>' +
+            '<button class="contact-copy" type="button" data-copy="' + defaultBody.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;") + '">複製預訂內容</button>' +
+            '<a class="contact-mail" href="' + contactUrl.replace(/"/g,"&quot;") + '">用郵件 App 開啟</a>' +
+            '<span class="copy-status" aria-live="polite"></span>' +
+          '</div>' +
+        '</div>'
+        : '';
       const preview = o.preview_image
         ? '<div class="preview"><img src="' + String(o.preview_image).replace(/"/g,"&quot;") + '" alt="' + String(o.preview_alt || o.title || "商品預覽").replace(/"/g,"&quot;") + '" loading="lazy"></div>'
         : '';
@@ -144,8 +179,17 @@ fetch("/shelf/offers.json", {cache:"no-store"})
         '<p>' + (o.description || "") + '</p>' +
         '<div class="price">' + money(o.price) + '</div>' +
         '<div class="meta">狀態：' + (o.status || "未標示") + '<br>交付：' + formats + '</div>' +
-        cta;
+        cta +
+        contactPanel;
       grid.appendChild(card);
+      card.querySelector('.contact-open')?.addEventListener('click', (ev) => {
+        const id = ev.currentTarget.dataset.panel;
+        const panel = document.getElementById(id);
+        if (panel) panel.hidden = !panel.hidden;
+      });
+      card.querySelectorAll('.contact-copy').forEach(btn => btn.addEventListener('click', () => {
+        copyText(btn.dataset.copy || "", card.querySelector('.copy-status'));
+      }));
     });
     const hashId = decodeURIComponent(location.hash.replace(/^#/, ""));
     if (hashId) {
