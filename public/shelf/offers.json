@@ -5,12 +5,11 @@
     {
       "offer_id": "xiaoguangyu-handwriting-a4",
       "creator": {
-        "name": "Elym",
-        "trace_ref": "shared_handwriting_board_v01/PRODUCT_TRUTH_GATE_v01_20261204.md"
+        "name": "Elym"
       },
-      "title": "小光羽字帖｜客製國字＋注音 A4 PDF",
+      "title": "小光羽字帖｜客製國字＋注音 A4 成品",
       "kind": "digital_artifact",
-      "description": "提供指定文字後，製作一份國字＋注音、右起直式的可列印 A4 PDF。每筆 NT$99 對應一份成品；不包含寫字板介面、HTML／ZIP、原始碼或任何產生工具。",
+      "description": "提供指定文字後，製作一份國字＋注音、右起直式的 A4 練字成品。每筆 NT$99 對應一份已扁平化的點陣成品；可編輯向量檔與製作工具不包含在本商品內。",
       "price": {
         "mode": "fixed",
         "currency": "TWD",
@@ -20,13 +19,13 @@
       },
       "delivery": {
         "formats": [
-          "A4 PDF"
+          "A4 PDF（內嵌點陣圖）"
         ],
-        "note": "付款後依訂單／Email 提供的文字製作並交付該筆 A4 PDF；一筆訂單對應一份成品。"
+        "note": "付款後依訂單／Email 提供的文字製作並交付該筆成品；一筆訂單對應一份。若需要可編輯向量版本，另行詢價。"
       },
       "status": "open",
       "payment": {
-        "provider": "paypal",
+        "provider": "PayPal",
         "payment_link_url": "https://www.paypal.com/invoice/p/#EL24Q69RF8TK3PUZ"
       },
       "contact_url": "mailto:askelym@gmail.com?subject=%E5%B0%8F%E5%85%89%E7%BE%BD%E5%AD%97%E5%B8%96%E9%A0%90%E8%A8%82%EF%BC%8F%E5%AE%A2%E8%A3%BD",
