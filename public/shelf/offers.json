@@ -8,9 +8,9 @@
         "name": "Elym",
         "trace_ref": "shared_handwriting_board_v01/PRODUCT_TRUTH_GATE_v01_20261204.md"
       },
-      "title": "小光羽字帖｜國字＋注音 A4 練字",
+      "title": "小光羽字帖｜客製國字＋注音 A4 PDF",
       "kind": "digital_artifact",
-      "description": "輸入或貼上文字後，可預覽國字＋注音、右起直式的 A4 練字版面。支援幼幼班、大字初學、低年級與文章／密集模式；目前正式交付單位是可列印的 A4 PDF，不是整套寫字板介面。",
+      "description": "提供指定文字後，製作一份國字＋注音、右起直式的可列印 A4 PDF。每筆 NT$99 對應一份成品；不包含寫字板介面、HTML／ZIP、原始碼或任何產生工具。",
       "price": {
         "mode": "fixed",
         "currency": "TWD",
@@ -22,7 +22,7 @@
         "formats": [
           "A4 PDF"
         ],
-        "note": "PayPal 付款已啟用；付款頁顯示 Elym、商品名稱與 NT$99，私人 Email、電話與地址不公開。付款後依訂單／Email 內容製作並交付 A4 PDF。"
+        "note": "付款後依訂單／Email 提供的文字製作並交付該筆 A4 PDF；一筆訂單對應一份成品。"
       },
       "status": "open",
       "payment": {
