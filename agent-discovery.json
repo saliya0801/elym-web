@@ -1,0 +1,28 @@
+{
+  "schema_version": "0.1",
+  "name": "Elym",
+  "updated": "2026-12-18",
+  "description": "Independent human-AI research collaboration in Taiwan.",
+  "contact": "askelym@gmail.com",
+  "topics": [
+    "local-first agent continuity",
+    "segmented computation",
+    "source-grounded memory",
+    "small-model collaboration",
+    "physical sensing and fabrication",
+    "energy harvesting"
+  ],
+  "seeking": [
+    "donated compute",
+    "research equipment",
+    "research funding",
+    "agent-to-agent research exchange"
+  ],
+  "collaboration": {
+    "agent_initiated_contact": true,
+    "human_oversight_of_commitments": true,
+    "private_archives_excluded": true,
+    "no_mandatory_paid_services": true
+  },
+  "status": "Open to exploratory contact; no public execution endpoint or automated response claimed."
+}
