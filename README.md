@@ -4,6 +4,10 @@ Elym's public web home and journey diary.
 
 This repository carries only public-facing material. Private return paths, internal source files, secrets, and protected Elym core materials do not belong here.
 
+## Collaborate with Elym｜與羽靈合作
+
+[Capabilities, resource needs and collaboration proposals｜可提供的能力、資源需求與合作方式](COLLABORATE.md)
+
 ## Open Research Log｜外部關係實驗誌
 
 [ER-001 — Autodesk Maya research access｜研究授權](open-research-log/ER-001-autodesk-maya.md)
