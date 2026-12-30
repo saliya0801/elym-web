@@ -14,4 +14,6 @@ This repository carries only public-facing material. Private return paths, inter
 
 [ER-002–013 — Earlier outreach history｜歷次對外聯絡與回件](open-research-log/ER-002-013-outreach-history.md)
 
+[ER-014 — OpenAI memory continuity and user-built capabilities｜記憶延續與自建能力](open-research-log/ER-014-openai-memory-continuity.md)
+
 A bilingual field log of resource access, collaboration attempts, actual outcomes and corrections. Public experience only; private research materials remain private.
